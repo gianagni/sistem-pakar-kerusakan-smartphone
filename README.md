@@ -1,81 +1,76 @@
-<div align="center">
-<table>
-<tr>
-<td align="center" bgcolor="#151530">
-<br>
-<font color="#ffffff"><b>SISTEM PAKAR &middot; MEJA KERJA TEKNISI</b></font>
-<br><br>
-<font color="#ffffff" size="6"><b>HP kamu kenapa?</b></font>
-<br><br>
-<font color="#dbe0ec">Pilih yang kamu alami, sistem akan mendiagnosa kerusakannya<br>
-dengan Forward Chaining dan Certainty Factor.</font>
-<br><br>
-<a href="http://localhost:3000"><font color="#fce7f3"><b>Mulai Konsultasi</b></font></a>
-<font color="#dbe0ec">&nbsp;&middot;&nbsp;</font>
-<a href="#cara-menjalankan"><font color="#dbe0ec">Cara Menjalankan</font></a>
-<font color="#dbe0ec">&nbsp;&middot;&nbsp;</font>
-<a href="#basis-pengetahuan"><font color="#dbe0ec">Basis Pengetahuan</font></a>
-<br><br>
-</td>
-</tr>
-</table>
-<br>
+Sistem Pakar Diagnosa Kerusakan Smartphone Android
+HP kamu kenapa? Pilih yang kamu alami, sistem akan mendiagnosa
+kerusakannya dengan Forward Chaining dan Certainty Factor.
 !Next.js
 !TypeScript
 !PostgreSQL
 !Docker
 !Forward Chaining
 !Certainty Factor
-</div>
-
-Catatan dari meja kerja
-55 gejala
-14 kerusakan
-55 relasi
-69 entri aturan
-G01-G55
-K01-K14
-pasangan premis
-14 Forward Chaining + 55 CF atomik
-Semua angka di atas 45. Sistem pakar berbasis web untuk mendiagnosa
-kerusakan smartphone Android dari gejala yang dialami pengguna. Metode:
-Forward Chaining sebagai mesin inferensi dan Certainty Factor (CF)
-untuk tingkat keyakinan.
+Sistem pakar berbasis web untuk mendiagnosa kerusakan smartphone Android
+dari gejala yang dialami pengguna. Metode: Forward Chaining sebagai
+mesin inferensi dan Certainty Factor (CF) untuk tingkat keyakinan.
 Tanpa AI eksternal dan tanpa API berbayar.
+Catatan dari meja kerja
+Gejala
+Kerusakan
+Relasi
+Entri aturan
+55 (G01-G55)
+14 (K01-K14)
+55 pasangan premis
+69 (14 Forward Chaining + 55 CF atomik)
+Semua angka di atas 45.
 HP kamu kenapa? Pilih yang kamu alami
 Sama seperti tile di beranda aplikasi, tiap kerusakan punya warna pastel
-sendiri sebagai kode kategori. Warna di bawah ini diambil langsung dari
-src/lib/theme.ts, jadi README dan UI memakai palet yang sama.
-<table>
-<tr>
-<td align="center" bgcolor="#fce7f3"><b>K01 &middot; Baterai</b><br>5 gejala</td>
-<td align="center" bgcolor="#fef3c7"><b>K02 &middot; LCD / Display</b><br>6 gejala</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#dbeafe"><b>K03 &middot; Touchscreen</b><br>4 gejala</td>
-<td align="center" bgcolor="#ede9fe"><b>K04 &middot; Speaker / Audio</b><br>4 gejala</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#d1fae5"><b>K05 &middot; Mikrofon</b><br>3 gejala</td>
-<td align="center" bgcolor="#ffedd5"><b>K06 &middot; Kamera</b><br>4 gejala</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#e0f2fe"><b>K07 &middot; Konektor SIM / Sinyal</b><br>3 gejala</td>
-<td align="center" bgcolor="#ffe4e6"><b>K08 &middot; Port USB / Charging</b><br>4 gejala</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#ccfbf1"><b>K09 &middot; WiFi</b><br>3 gejala</td>
-<td align="center" bgcolor="#e0e7ff"><b>K10 &middot; Bluetooth</b><br>3 gejala</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#ecfccb"><b>K11 &middot; Sensor</b><br>3 gejala</td>
-<td align="center" bgcolor="#f5d0fe"><b>K12 &middot; Tombol dan Vibrator</b><br>4 gejala</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#cffafe"><b>K13 &middot; Software / Bootloop</b><br>5 gejala</td>
-<td align="center" bgcolor="#e5e7eb"><b>K14 &middot; Mainboard / IC Power dan Overheat</b><br>4 gejala</td>
-</tr>
-</table>
+sendiri sebagai kode kategori di UI. Di README ini warnanya tidak bisa
+ditampilkan, jadi daftarnya dibuat rapi sebagai tabel, dengan nama dan
+jumlah gejala yang sama persis dengan tile di aplikasi.
+Kode
+Kerusakan
+Gejala
+K01
+Baterai
+5
+K02
+LCD / Display
+6
+K03
+Touchscreen
+4
+K04
+Speaker / Audio
+4
+K05
+Mikrofon
+3
+K06
+Kamera
+4
+K07
+Konektor SIM / Sinyal
+3
+K08
+Port USB / Charging
+4
+K09
+WiFi
+3
+K10
+Bluetooth
+3
+K11
+Sensor
+3
+K12
+Tombol dan Vibrator
+4
+K13
+Software / Bootloop
+5
+K14
+Mainboard / IC Power dan Overheat
+4
 Halaman
 Sama seperti sidebar navy di aplikasi, empat halaman ini yang ada:
 Halaman
