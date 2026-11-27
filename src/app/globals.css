@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #eef0f7;
+  color: #0f172a;
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Judul memakai typeface display yang disengaja (Space Grotesk), bukan
+   sans default. Bobot dan tracking rapat memberi karakter meja kerja
+   teknisi, bukan template SaaS. */
+h1, h2, h3 {
+  font-family: var(--font-display, system-ui, -apple-system, "Segoe UI", sans-serif);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Paragraf dan daftar dibatasi supaya baris tidak lebih dari 80 karakter,
+   sesuai skill frontend-design. */
+p, li, label {
+  max-width: 68ch;
+}
+
+/* Fokus keyboard selalu terlihat, sesuai lantai kualitas skill. */
+:focus-visible {
+  outline: 3px solid #9d174d;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+/* ---- Gerakan (revamp 27 Nov 2026) ---------------------------------- */
+/* Satu bahasa gerak: melayang pelan untuk hiasan hero, goyang kecil
+   untuk ikon saat hover, dan pop untuk centang. Semuanya pelan dan
+   sekali-sekali, bukan animasi di tiap elemen. */
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes float-y-slow {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-9deg) scale(1.08); }
+  75% { transform: rotate(7deg) scale(1.08); }
+}
+@keyframes pop-in {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-y-slow 7s ease-in-out infinite; }
+.animate-glow { animation: glow-pulse 6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* Ikon lucu: lingkaran putih dengan cincin warna lembut. Saat tile
+   di-hover, ikonnya goyang kecil, bukan sekadar berubah warna. */
+.icon-badge {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(15, 23, 42, 0.12);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.group:hover .icon-badge,
+a:hover .icon-badge {
+  animation: wiggle 0.5s ease-in-out;
+  transform: scale(1.08);
+}
+
+/* Centang: pop kecil saat gejala dipilih. */
+.check-pop:checked {
+  animation: pop-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

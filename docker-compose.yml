@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sistem-pakar-db
+    environment:
+      POSTGRES_USER: pakar
+      POSTGRES_PASSWORD: pakar
+      POSTGRES_DB: sistem_pakar
+    ports:
+      - "5432:5432"
+    volumes:
+      - pakar-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pakar -d sistem_pakar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: sistem-pakar-app
+    environment:
+      DATABASE_URL: postgres://pakar:pakar@db:5432/sistem_pakar
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pakar-db-data:
